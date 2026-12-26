@@ -1,4 +1,4 @@
-// Entry points for Zotero 10. All state is in memory and scoped to a window.
+// Entry points for Zotero 10. Task membership is stored in profile preferences.
 const controllers = new Map();
 let observerID = null;
 let active = false;
@@ -47,7 +47,7 @@ function tabList(ctrl) {
     const page = Number.isInteger(pageIndex) && pageIndex >= 0 ? pageIndex + 1 : 0;
     const meta = [authors, yearText].filter(Boolean).join(' · ') || label;
     const doc = {
-      id:tab.id, title, kind, file, meta, page, label, reader,
+      id:tab.id, ref:refOf(item), title, kind, file, meta, page, label, reader,
       current:tab.id === tabs.selectedID,
       used:ctrl.used.get(tab.id) || (tab.timeUnselected || 0) * 1000,
       search:normalize([title, file, tabTitle, itemTitle, authors, names, yearText, journal, label].join(' ')),
@@ -128,14 +128,14 @@ function attach(win) {
   const ctrl = { win, panel:null, used:new Map(), covers:new Map(), order:Date.now(), timer:0 };
   ctrl.key = event => {
     try {
-      if (isShelfKey(event, Zotero.isMac) && (ctrl.panel || inPDF(win))) {
+      if (isShelfKey(event, Zotero.isMac) && (ctrl.panel || inPDF(win) || canShowTasks(win))) {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (event.repeat) return;
         if (ctrl.panel) ctrl.panel.close();
         else {
           const docs = tabList(ctrl);
-          if (!docs.length) return;
+          if (!docs.length && !canShowTasks(win)) return;
           ctrl.panel = new ShelfPanel(ctrl);
           ctrl.panel.open(docs);
         }

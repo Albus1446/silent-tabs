@@ -87,6 +87,7 @@ class ShelfPanel {
     keys.append(this.deleteHint);
     foot.append(this.icon('tabs',16), detail, keys);
     panel.append(head, grid, foot);
+    this.tasks = new TaskView(this);
     veil.append(panel);
     root.append(this.el('style','',STYLE), veil);
     veil.addEventListener('click', e => { if (e.target === veil) this.close(); });
@@ -109,14 +110,18 @@ class ShelfPanel {
       });
     }
     // Keep keyboard focus in the search field when navigating by mouse.
-    panel.addEventListener('mousedown', e => { if (e.target !== input) e.preventDefault(); });
+    panel.addEventListener('mousedown', e => { if (e.target !== input && !this.tasks.showing) e.preventDefault(); });
     input.addEventListener('input', () => this.render());
     this.doc.documentElement.append(host);
-    this.refresh(docs);
-    input.focus({preventScroll:true});
+    this.docs = docs;
+    if (this.tasks.library) this.tasks.list();
+    else {
+      this.refresh(docs);
+      input.focus({preventScroll:true});
+    }
     // Zotero may refocus the newly selected reader after loading a dormant PDF.
     this.reclaim = () => {
-      if (this.ctrl.panel === this && this.root.activeElement !== input && this.doc.hasFocus()) {
+      if (this.ctrl.panel === this && !this.tasks.showing && this.root.activeElement !== input && this.doc.hasFocus()) {
         input.focus({preventScroll:true});
       }
     };
@@ -126,6 +131,10 @@ class ShelfPanel {
     this.win.addEventListener('blur', this.blur);
   }
   refresh(docs) {
+    if (this.tasks.showing) {
+      this.docs = docs;
+      return;
+    }
     if (!docs.length) return this.close();
     const selectedID = this.results[this.index]?.id;
     this.docs = docs;
@@ -134,6 +143,8 @@ class ShelfPanel {
   }
   render(selectedID) {
     this.endDrag();
+    this.tasks.toolbar();
+    this.panel.classList.toggle('solo', this.docs.length < 2);
     this.results = filterTabs(this.docs, this.input.value);
     const n = this.results.length;
     this.panel.style.setProperty('--slots', Math.min(4, Math.max(2, n)));
@@ -331,6 +342,14 @@ class ShelfPanel {
   }
   handleKey(e) {
     if (e.isComposing || e.keyCode === 229) return;
+    if (this.tasks.showing) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.tasks.back();
+      }
+      return;
+    }
     if (e.altKey || e.metaKey || e.ctrlKey) return;
     const key = e.key;
     if (key === 'Delete' || (Zotero.isMac && key === 'Backspace')) {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "silent-tabs",
-  "version": "1.2.0",
-  "description": "在 Zotero 的 PDF 阅读器中按 ⌘T，按首页、标题和作者辨认已打开的标签，支持搜索、拖动排序和 Delete 关闭标签。",
+  "version": "1.3.0",
+  "description": "在 Zotero 的 PDF 阅读器中按 ⌘T，按首页、标题和作者辨认已打开的标签，支持任务记忆、一键补开关联文档、搜索、拖动排序和 Delete 关闭标签。",
   "icons": {
     "48": "icon.svg",
     "96": "icon.svg"

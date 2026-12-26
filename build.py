@@ -11,7 +11,7 @@ def read(name):
 manifest = json.loads(read("manifest.json"))
 out = root / ("silent-tabs-" + manifest["version"] + ".xpi")
 script = '"use strict";\nconst STYLE = ' + json.dumps(read("style.css"), ensure_ascii=False) + ';\n'
-script += "\n".join(read(name) for name in ("model.js", "panel.js", "bootstrap.js"))
+script += "\n".join(read(name) for name in ("model.js", "tasks.js", "taskView.js", "panel.js", "bootstrap.js"))
 with ZipFile(out, "w", compression=ZIP_DEFLATED) as archive:
     for filename in ("manifest.json", "icon.svg"):
         archive.write(src / filename, filename)
