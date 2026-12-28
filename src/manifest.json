@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "silent-tabs",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "在 Zotero 的 PDF 阅读器中按 ⌘T，按首页、标题和作者辨认已打开的标签，支持任务记忆、一键补开关联文档、搜索、拖动排序和 Delete 关闭标签。",
   "icons": {
     "48": "icon.svg",
@@ -10,9 +10,9 @@
   "applications": {
     "zotero": {
       "id": "tab-shelf@zotero.local",
-      "update_url": "https://silent-tabs.invalid/updates.json",
+      "update_url": "https://github.com/Albus1446/silent-tabs/releases/latest/download/updates.json",
       "strict_min_version": "10.0",
-      "strict_max_version": "10.0.*"
+      "strict_max_version": "11.0.*"
     }
   }
 }

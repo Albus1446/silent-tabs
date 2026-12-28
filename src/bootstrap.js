@@ -1,4 +1,4 @@
-// Entry points for Zotero 10. Task membership is stored in profile preferences.
+// Entry points for Zotero 10 and 11. Task membership is stored in profile preferences.
 const controllers = new Map();
 let observerID = null;
 let active = false;
@@ -47,7 +47,7 @@ function tabList(ctrl) {
     const page = Number.isInteger(pageIndex) && pageIndex >= 0 ? pageIndex + 1 : 0;
     const meta = [authors, yearText].filter(Boolean).join(' · ') || label;
     const doc = {
-      id:tab.id, ref:refOf(item), title, kind, file, meta, page, label, reader,
+      id:tab.id, pinned:!!tab.pinned, ref:refOf(item), title, kind, file, meta, page, label, reader,
       current:tab.id === tabs.selectedID,
       used:ctrl.used.get(tab.id) || (tab.timeUnselected || 0) * 1000,
       search:normalize([title, file, tabTitle, itemTitle, authors, names, yearText, journal, label].join(' ')),
@@ -163,11 +163,13 @@ function detach(win) {
     win.removeEventListener('unload', ctrl.unload);
   }
 }
-function notify(action, type, ids) {
+function notify(action, type, ids, extraData) {
   if (type !== 'tab') return;
   for (const ctrl of controllers.values()) {
     const {win} = ctrl;
     if (win.closed || !win.Zotero_Tabs) continue;
+    // Zotero 11 shares a notifier across multiple main windows.
+    if (win.Zotero_Tabs.isOwnTabEvent?.(extraData, ids.flat()[0]) === false) continue;
     if (action === 'select') {
       const id = win.Zotero_Tabs.selectedID;
       ctrl.order = Math.max(Date.now(), ctrl.order + 1);

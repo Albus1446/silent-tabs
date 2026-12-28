@@ -2,15 +2,17 @@
 
 在 Zotero 中按 **⌘T**，通过首页缩略图识别、搜索和切换阅读标签。保存任务后，打开其中任一文档，就能一键补开同一任务的其他文档。
 
-[下载 v1.3.0 安装包](https://github.com/Albus1446/silent-tabs/releases/download/v1.3.0/silent-tabs-1.3.0.xpi) · [任务记忆使用指南](#任务记忆) · [所有版本](https://github.com/Albus1446/silent-tabs/releases)
+[下载 v1.3.1 安装包](https://github.com/Albus1446/silent-tabs/releases/download/v1.3.1/silent-tabs-1.3.1.xpi) · [任务记忆使用指南](#任务记忆) · [所有版本](https://github.com/Albus1446/silent-tabs/releases)
 
 ![使用示例文档的标签速览面板](docs/preview.png)
 
-适用于 Zotero 10.0.x。已在 macOS 的 Zotero 10.0.11 上测试。
+适用于 Zotero 10 至 11.0.x。新版已在 macOS 的 Zotero 11.0 上测试。
+
+在 Zotero 11 中，面板只列出当前窗口的文档。固定标签带有「固定」标记，需先取消固定才能用 Delete 关闭。固定标签和普通标签可以在各自的区域内拖动排序。
 
 ## 安装
 
-打开 Zotero 的「工具 → 插件」，把 `silent-tabs-1.3.0.xpi` 拖入插件管理器并确认安装。源码 ZIP 仅供查看和构建。[Zotero 安装说明](https://www.zotero.org/support/plugins)
+打开 Zotero 的「工具 → 插件」，把 `silent-tabs-1.3.1.xpi` 拖入插件管理器并确认安装。源码 ZIP 仅供查看和构建。[Zotero 安装说明](https://www.zotero.org/support/plugins)
 
 ## 任务记忆
 
@@ -74,7 +76,7 @@
 
 ## 本地运行
 
-任务名称、任务编号、文献库编号与条目键保存在本机 Zotero 配置的 `extensions.zotero.silent-tabs.tasks.v1` 中。任务不会跨设备同步，插件不记录文件路径或阅读内容。同一附件的多个标签只记一次，不同文献库中的同名文件独立保存。最近使用顺序和缩略图仅在内存中缓存。插件不上传文件。Zotero 10 要求声明更新地址，此版本使用保留域名 `.invalid`，不提供自动更新。
+任务名称、任务编号、文献库编号与条目键保存在本机 Zotero 配置的 `extensions.zotero.silent-tabs.tasks.v1` 中。任务不会跨设备同步，插件不记录文件路径或阅读内容。同一附件的多个标签只记一次，不同文献库中的同名文件独立保存。最近使用顺序和缩略图仅在内存中缓存。插件不上传文件。从 v1.3.1 起，Zotero 可通过 GitHub Releases 检查插件更新。使用 v1.3.0 或更早版本时，请手动安装新版 XPI，原有任务会保留。
 
 ## 构建与测试
 

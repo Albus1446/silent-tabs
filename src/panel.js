@@ -187,6 +187,7 @@ class ShelfPanel {
         tray.append(flag);
         button.setAttribute('aria-current', 'page');
       }
+      if (doc.pinned) tray.append(this.el('span','pin-badge','固定'));
       if (doc.page) tray.append(this.el('span','page','第 ' + doc.page + ' 页'));
       const title = this.el('div','title',doc.title);
       const meta = this.el('div','meta',doc.meta);
@@ -291,7 +292,11 @@ class ShelfPanel {
     // Zotero.move takes a gap in the original, unfiltered list including the library.
     const pos = tabs._tabs.findIndex(tab => tab.id === target);
     const from = tabs._tabs.findIndex(tab => tab.id === id);
-    if (from > 0 && pos > 0) {
+    if (from >= 0 && pos >= 0 && tabs._tabs[from].movable !== false) {
+      if (!!tabs._tabs[from].pinned !== !!tabs._tabs[pos].pinned) {
+        this.tasks.message('固定标签和普通标签只能在各自区域内排序');
+        return;
+      }
       const gap = pos + Number(drag.after);
       if (gap !== from && gap !== from+1) {
         tabs.move(id, gap);
@@ -325,6 +330,10 @@ class ShelfPanel {
     const selected = this.results[this.index];
     const tabs = this.win.Zotero_Tabs;
     if (!selected?.id || !tabs._tabs.some(t => t.id === selected.id && t.type !== 'library')) return;
+    if (tabs.canClose?.(selected.id) === false) {
+      this.tasks.message(selected.pinned ? '请先取消固定，再关闭标签' : '当前标签无法关闭');
+      return;
+    }
     const next = this.results[this.index+1] || this.results[this.index-1];
     // Notifier delivery can happen either during close() or shortly afterwards.
     this.closingTab = true;
